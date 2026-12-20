@@ -14,7 +14,7 @@ import streamlit as st
 
 st.set_page_config(
     page_title="Small Business Profit | Summary",
-    page_icon="ðŸ“Š",
+    page_icon="📊",
     layout="wide",
 )
 
@@ -93,7 +93,7 @@ st.markdown(
 
                                
 def money(value):
-    return f"â‚±{value:,.2f}"
+    return f"₱{value:,.2f}"
 
 
 def safe_number(key, default=0.0):
@@ -219,7 +219,7 @@ with col2:
 with col3:
     metric_card("Net Profit", money(current["profit"]), "Revenue minus total expenses")
 with col4:
-    metric_card("Profit Margin", f'{current["margin"]:.2f}%', "Net profit Ã· revenue")
+    metric_card("Profit Margin", f'{current["margin"]:.2f}%', "Net profit ÷ revenue")
 
 st.markdown("")
 left, right = st.columns(2)
@@ -331,8 +331,4 @@ with st.container(border=True):
 
                                                      
 st.divider()
-st.caption(
-    "This summary reads values from st.session_state. "
-    "Make sure the Calculator, What-if Analysis, and Target Profit Planner "
-    "save their inputs using the session-state keys documented at the top of this file."
-)
+
